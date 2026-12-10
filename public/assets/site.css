@@ -19,8 +19,17 @@
 }
 
 .nav-links{
-  gap:clamp(18px,2.2vw,34px);
+  gap:clamp(14px,1.8vw,26px);
 }
+
+.nav-right{
+  gap:16px;
+}
+
+/* English main text ("Epotek Electronics") already carries the brand —
+   the all-caps subtitle underneath is pure redundancy and consumes ~190px
+   of horizontal space in the nav. Hide it in English only. */
+html[lang="en"] .logo small{ display:none; }
 
 .nav-links a{
   white-space:nowrap;
@@ -153,12 +162,19 @@ footer.contact{
   white-space:nowrap !important;
 }
 
-@media (max-width:1060px){
-  .nav-right{ gap:12px !important; }
-  .nav-links{ font-size:14px !important; }
+/* Progressive tightening as the nav gets narrower */
+@media (max-width:1400px){
+  .nav-right .btn-sm{ padding:9px 13px !important; font-size:12.5px !important; }
 }
 
-@media (max-width:1360px){
+@media (max-width:1280px){
+  .nav-right{ gap:12px !important; }
+  .nav-links{ font-size:14px !important; }
+  .lang-btn{ padding:6px 9px !important; font-size:11.5px !important; }
+}
+
+/* English text is ~2× wider than Chinese — hide the phone earlier in EN */
+@media (max-width:1440px){
   html[lang="en"] .nav-tel{ display:none !important; }
 }
 
