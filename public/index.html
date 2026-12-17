@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@500&family=Noto+Sans+TC:wght@500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@500&family=Chiron+Sung+HK:wght@400;500;600;700&display=swap');
 
   :root{
     --bg:#F4F6F2;
@@ -29,7 +29,7 @@
     margin:0;
     background:var(--bg);
     color:var(--ink);
-    font-family:'IBM Plex Sans', sans-serif;
+    font-family:'IBM Plex Sans', 'Chiron Sung HK', serif;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
   }
@@ -40,22 +40,22 @@
   section, footer{ scroll-margin-top:88px; }
 
   h1,h2,h3{
-    font-family:'Space Grotesk', sans-serif;
+    font-family:'Space Grotesk', 'Chiron Sung HK', serif;
     font-weight:700;
     letter-spacing:-0.01em;
     margin:0;
     color:var(--green-deep);
   }
   a{color:inherit;}
-  .mono{font-family:'IBM Plex Mono', monospace;}
+  .mono{font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace;}
 
   .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
   @media (max-width:640px){.wrap{padding:0 20px;}}
 
   .eyebrow{
     display:flex; align-items:center; gap:10px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+    font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace;
+    font-size:14px; letter-spacing:0.14em; text-transform:uppercase;
     color:var(--copper); font-weight:500; margin-bottom:14px;
   }
   .eyebrow::before{
@@ -75,14 +75,14 @@
   }
   .logo{
     display:flex; align-items:center; gap:13px; padding-left:10px;
-    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:24px; color:var(--green-deep);
+    font-family:'Space Grotesk', 'Chiron Sung HK', serif; font-weight:700; font-size:24px; color:var(--green-deep);
     text-decoration:none;
   }
   .logo-mark{
     width:46px; height:auto; flex:none; display:block;
   }
   .logo small{
-    display:block; font-family:'IBM Plex Mono', monospace; font-weight:400; font-size:11.5px;
+    display:block; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-weight:400; font-size:11.5px;
     letter-spacing:0.1em; color:var(--muted); margin-top:2px;
   }
   .nav-links{
@@ -100,16 +100,16 @@
     display:flex; border:1px solid var(--line); border-radius:2px; overflow:hidden;
   }
   .lang-btn{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.06em;
+    font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:12px; letter-spacing:0.06em;
     background:transparent; border:none; padding:6px 10px; cursor:pointer; color:var(--muted);
   }
   .lang-btn.active{ background:var(--green-deep); color:#fff; }
   .lang-btn:hover:not(.active){ background:var(--surface-alt); }
-  .nav-tel{ font-family:'IBM Plex Mono', monospace; font-size:13.5px; color:var(--muted); display:none; }
+  .nav-tel{ font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:13.5px; color:var(--muted); display:none; }
   @media (min-width:980px){ .nav-tel{display:inline;} }
   .btn{
     display:inline-flex; align-items:center; gap:8px;
-    font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:14px;
+    font-family:'IBM Plex Sans', 'Chiron Sung HK', serif; font-weight:600; font-size:14px;
     padding:11px 20px; border-radius:2px; text-decoration:none; cursor:pointer;
     border:1px solid transparent; transition:transform .15s ease, background .15s ease;
   }
@@ -119,7 +119,7 @@
   .btn-outline{ border-color:var(--ink); color:var(--ink); background:transparent; }
   .btn-outline:hover{ background:var(--ink); color:#fff; }
   .btn-sm{ padding:9px 14px; font-size:13px; }
-  .mobile-menu{ display:none; font-family:'IBM Plex Mono', monospace; font-size:13px; border:1px solid var(--line); padding:8px 12px; border-radius:2px; }
+  .mobile-menu{ display:none; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:13px; border:1px solid var(--line); padding:8px 12px; border-radius:2px; }
   @media (max-width:780px){
     .nav-links{ display:none; }
     .mobile-menu{ display:inline-block; }
@@ -180,7 +180,7 @@
   }
   .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:30px; }
   .trust-line{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted);
+    font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:12.5px; color:var(--muted);
     letter-spacing:0.02em; padding-top:18px;
   }
   .trust-line b{ color:var(--green-deep); font-weight:600; }
@@ -199,7 +199,7 @@
   .stack-panel .c2{ bottom:10px; left:10px; border-right:none; border-top:none; }
   .stack-panel .c3{ bottom:10px; right:10px; border-left:none; border-top:none; }
   .stack-title{
-    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
     color:var(--muted); margin-bottom:22px; text-align:center;
   }
   .stack-chart{
@@ -214,7 +214,7 @@
   }
   .stack-labels{ display:flex; justify-content:space-between; gap:10px; margin-top:10px; padding:0 4px; }
   .stack-labels span{
-    flex:1; text-align:center; font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--muted);
+    flex:1; text-align:center; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:11px; color:var(--muted);
   }
   .stack-caption{
     text-align:center; font-size:12.5px; color:var(--muted); margin-top:18px;
@@ -232,7 +232,7 @@
   .stat:first-child{ border-left:none; }
   @media (max-width:780px){ .stat:nth-child(2n+1){border-left:none;} .stat{border-left:1px solid rgba(255,255,255,0.12); border-top:1px solid rgba(255,255,255,0.12);} .stat:nth-child(1),.stat:nth-child(2){border-top:none;} }
   .stat b{
-    display:block; font-family:'Space Grotesk', sans-serif; font-size:34px; color:var(--copper-light); margin-bottom:6px;
+    display:block; font-family:'Space Grotesk', 'Chiron Sung HK', serif; font-size:34px; color:var(--copper-light); margin-bottom:6px;
   }
   .stat span{ font-size:13.5px; color:rgba(255,255,255,0.75); }
 
@@ -259,16 +259,16 @@
     border-top:2px solid var(--copper); border-left:2px solid var(--copper);
   }
   .card-tag{
-    display:inline-block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.04em;
+    display:inline-block; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:11px; letter-spacing:0.04em;
     background:var(--surface-alt); color:var(--green-deep); padding:3px 8px; border-radius:2px; margin-bottom:16px;
     transition:background .15s ease, color .15s ease;
   }
   .product-card h3{ font-size:18px; margin-bottom:4px; }
-  .product-card .en{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--copper); display:block; margin-bottom:12px; letter-spacing:0.03em; }
+  .product-card .en{ font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:11.5px; color:var(--copper); display:block; margin-bottom:12px; letter-spacing:0.03em; }
   .product-card p{ font-size:14px; color:var(--muted); margin:0 0 16px; }
   .card-more{
     display:inline-flex; align-items:center; gap:6px;
-    font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--green); letter-spacing:.04em;
+    font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:11.5px; color:var(--green); letter-spacing:.04em;
     opacity:0; transform:translateX(-4px); transition:opacity .15s ease, transform .15s ease;
   }
   .product-card:hover .card-more, .product-card:focus-visible .card-more{ opacity:1; transform:translateX(0); }
@@ -283,10 +283,10 @@
   }
   .acr-item:first-child{ border-left:none; }
   .acr-letter{
-    display:block; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:48px; line-height:1; color:var(--green-deep);
+    display:block; font-family:'Space Grotesk', 'Chiron Sung HK', serif; font-weight:700; font-size:48px; line-height:1; color:var(--green-deep);
   }
   .acr-word{
-    display:block; font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:0.06em;
+    display:block; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:15px; letter-spacing:0.06em;
     text-transform:uppercase; color:var(--copper); margin-top:8px;
   }
   @media (max-width:640px){
@@ -298,14 +298,14 @@
   .cap-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
   @media (max-width:860px){ .cap-grid{grid-template-columns:1fr;} }
   .cap-item{ border-top:2px solid var(--green-deep); padding-top:20px; }
-  .cap-num{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--copper); display:block; margin-bottom:10px; }
+  .cap-num{ font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:13px; color:var(--copper); display:block; margin-bottom:10px; }
   .cap-item h3{ font-size:18px; margin-bottom:10px; }
   .cap-item p{ font-size:14.5px; color:var(--muted); margin:0; }
 
   /* ---------- Industries ---------- */
   .chip-row{ display:flex; flex-wrap:wrap; gap:12px; }
   .chip{
-    font-family:'Barlow', 'Noto Sans TC', sans-serif; font-size:13.5px; padding:10px 18px;
+    font-family:'Barlow', 'Chiron Sung HK', serif; font-size:13.5px; padding:10px 18px;
     border:1px solid var(--line); border-radius:20px; background:var(--surface); color:var(--ink);
   }
   html[lang="zh-Hant"] .chip-row{ justify-content:center; gap:14px; }
@@ -330,14 +330,14 @@
     content:""; position:absolute; left:-29px; top:4px; width:10px; height:10px; border-radius:50%;
     background:var(--copper); border:2px solid var(--bg);
   }
-  .tl-item b{ display:block; font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--green); margin-bottom:4px; }
+  .tl-item b{ display:block; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:13px; color:var(--green); margin-bottom:4px; }
   .tl-item span{ font-size:14px; color:var(--ink); }
 
   /* ---------- News ---------- */
   .news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
   @media (max-width:860px){ .news-grid{grid-template-columns:1fr;} }
   .news-card{ background:var(--surface); border:1px solid var(--line); padding:26px; }
-  .news-date{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--copper); margin-bottom:12px; display:block; }
+  .news-date{ font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:12px; color:var(--copper); margin-bottom:12px; display:block; }
   .news-card h3{ font-size:16px; margin-bottom:10px; line-height:1.4; }
   .news-card p{ font-size:13.5px; color:var(--muted); margin:0; }
   .news-note{
@@ -355,7 +355,7 @@
   .form-mock{ display:flex; flex-direction:column; gap:12px; }
   .form-mock input, .form-mock textarea{
     width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2);
-    border-radius:2px; padding:12px 14px; color:#fff; font-family:'IBM Plex Sans',sans-serif; font-size:14px;
+    border-radius:2px; padding:12px 14px; color:#fff; font-family:'IBM Plex Sans', 'Chiron Sung HK', serif; font-size:14px;
   }
   .form-mock ::placeholder{ color:rgba(255,255,255,0.45); }
   .form-mock textarea{ resize:none; height:80px; }
@@ -364,7 +364,7 @@
   .foot-bottom{
     border-top:1px solid rgba(255,255,255,0.15); padding-top:24px;
     display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
-    font-size:12.5px; color:rgba(255,255,255,0.55); font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px; color:rgba(255,255,255,0.55); font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace;
   }
 </style>
 <link rel="stylesheet" href="assets/site.css">
