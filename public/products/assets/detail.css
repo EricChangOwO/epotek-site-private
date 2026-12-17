@@ -472,7 +472,11 @@ footer.contact{ background:var(--green-deep); color:#fff; padding:80px 0 32px; }
 .variant-panel-sub{ font-size:13.5px; color:var(--muted); margin-bottom:26px; max-width:70ch; }
 
 .variant-panel-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:36px; align-items:start; }
-@media (max-width:860px){ .variant-panel-grid{ grid-template-columns:1fr; gap:24px; } }
+@media (max-width:860px){
+  .variant-panel-grid{ grid-template-columns:0.75fr 1.25fr; gap:24px; }
+  .variant-panel-grid .spec-row{ grid-template-columns:145px 1fr; gap:12px; }
+}
+@media (max-width:680px){ .variant-panel-grid{ grid-template-columns:1fr; gap:24px; } }
 .variant-visual-box{
   position:relative; background:var(--surface); border:1px solid var(--line); border-radius:4px;
   padding:24px 20px 18px; text-align:center;
@@ -481,6 +485,7 @@ footer.contact{ background:var(--green-deep); color:#fff; padding:80px 0 32px; }
   display:block; width:100%; height:auto; max-height:320px; object-fit:contain;
   background:#fff; border-radius:2px;
 }
+.variant-board-photo--tall{ max-height:375px; }
 .variant-visual-caption{
   margin-top:10px; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:13px; letter-spacing:.08em;
   text-transform:uppercase; color:var(--muted);
