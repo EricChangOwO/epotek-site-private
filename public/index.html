@@ -140,15 +140,19 @@
   .hero::after{
     content:""; position:absolute; inset:0; z-index:-1;
     background:
+      linear-gradient(180deg,
+        rgba(244,246,242,0) 60%,
+        rgba(244,246,242,0.55) 88%,
+        rgba(244,246,242,0.75) 100%),
       radial-gradient(ellipse 70% 88% at 18% 50%,
         rgba(244,246,242,0.95) 0%,
         rgba(244,246,242,0.7) 55%,
-        rgba(244,246,242,0) 100%),
+        rgba(244,246,242,0.15) 100%),
       linear-gradient(100deg,
         rgba(244,246,242,0.72) 0%,
         rgba(244,246,242,0.6) 40%,
-        rgba(244,246,242,0.34) 74%,
-        rgba(244,246,242,0.24) 100%);
+        rgba(244,246,242,0.44) 74%,
+        rgba(244,246,242,0.38) 100%);
   }
   @media (max-width:900px){
     .hero::after{
@@ -157,25 +161,27 @@
   }
   .hero-grid{
     position:relative;
-    display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:center;
+    display:grid; grid-template-columns:1fr; gap:56px; align-items:center;
   }
+  .hero-grid > :first-child{ max-width:900px; }
   .hero .eyebrow{
-    font-size:16.5px; letter-spacing:0.1em; margin-bottom:16px; gap:12px;
+    font-size:18px; letter-spacing:0.12em; margin-bottom:20px; gap:12px;
   }
   .hero .eyebrow::before{ width:9px; height:9px; }
-  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:48px;} }
+  @media (max-width:900px){ .hero-grid{gap:48px;} }
 
   .hero h1{
-    font-size:44px; line-height:1.16; margin-bottom:20px; letter-spacing:-0.015em;
+    font-size:60px; line-height:1.14; margin-bottom:24px; letter-spacing:-0.02em;
   }
-  @media (max-width:640px){ .hero h1{font-size:32px;} }
+  @media (max-width:900px){ .hero h1{font-size:48px;} }
+  @media (max-width:640px){ .hero h1{font-size:36px;} }
   .hero p.lead{
-    font-size:16.5px; color:var(--muted); max-width:46ch; margin-bottom:32px;
+    font-size:19px; line-height:1.55; color:var(--muted); max-width:56ch; margin-bottom:34px;
   }
   .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:30px; }
   .trust-line{
     font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--muted);
-    letter-spacing:0.02em; border-top:1px solid var(--line); padding-top:18px;
+    letter-spacing:0.02em; padding-top:18px;
   }
   .trust-line b{ color:var(--green-deep); font-weight:600; }
 
@@ -273,15 +279,15 @@
     display:flex; flex-wrap:wrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
   .acr-item{
-    flex:1 1 16.66%; text-align:center; padding:22px 10px; border-left:1px solid var(--line);
+    flex:1 1 16.66%; text-align:center; padding:16px 10px; border-left:1px solid var(--line);
   }
   .acr-item:first-child{ border-left:none; }
   .acr-letter{
-    display:block; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:32px; color:var(--green-deep);
+    display:block; font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:48px; line-height:1; color:var(--green-deep);
   }
   .acr-word{
-    display:block; font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em;
-    text-transform:uppercase; color:var(--copper); margin-top:6px;
+    display:block; font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:0.06em;
+    text-transform:uppercase; color:var(--copper); margin-top:8px;
   }
   @media (max-width:640px){
     .acr-item{ flex-basis:33.33%; border-left:none; border-top:1px solid var(--line); }
@@ -346,14 +352,6 @@
   .contact-grid h2{ color:#fff; font-size:26px; margin-bottom:18px; }
   .contact-info p{ font-size:14.5px; color:rgba(255,255,255,0.78); margin:0 0 8px; }
   .contact-info .mono{ color:rgba(255,255,255,0.9); }
-  .contact-info a{
-    color:inherit; text-decoration:none;
-    border-bottom:1px solid rgba(255,255,255,0.22);
-    transition:border-color 0.2s ease, color 0.2s ease;
-  }
-  .contact-info a:hover, .contact-info a:focus-visible{
-    color:#fff; border-bottom-color:rgba(255,255,255,0.75); outline:none;
-  }
   .form-mock{ display:flex; flex-direction:column; gap:12px; }
   .form-mock input, .form-mock textarea{
     width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.2);
@@ -408,7 +406,7 @@
       <div>
         <div class="eyebrow" data-en="Kaohsiung &middot; Epotek Electronics &middot; Est. 1980">高雄 · 昱泰電子 · 1980年創立</div>
         <h1 data-en="From 2 to 20 Layers,<br>Your One-Stop PCB Partner">從2層到20層,<br>一站到位的 PCB 製造夥伴</h1>
-        <p class="lead" data-en="For 45 years, Epotek has manufactured Rigid, Flex, Rigid-Flex, and Metal Core PCBs in Kaohsiung — with layout and assembly services to take you from prototype to volume production.">昱泰電子深耕高雄45年,提供剛性板、軟板、軟硬結合板與金屬基板,並整合線路佈局與組裝服務,協助客戶從原型打樣到量產穩定交貨。</p>
+        <p class="lead" data-en="For 45 years, Epotek has manufactured Rigid, Flex, Rigid-Flex, and Metal Core PCBs in Kaohsiung — with layout and assembly services to take you from prototype to volume production.">昱泰電子深耕高雄45年,提供硬板、軟板、軟硬結合板與金屬基板,並整合線路佈局與組裝服務,協助客戶從原型打樣到量產穩定交貨。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-en="Request a Quote">取得報價</a>
           <a class="btn btn-outline" href="#products" data-en="Download Capability Sheet">下載產品能力表</a>
@@ -416,10 +414,6 @@
         <div class="trust-line" data-en="<b>ISO Certified Factory</b> &middot; <b>RoHS / Halogen-Free Process</b><br>Overseas offices: China &middot; India &middot; Japan &middot; UK">
           <b>ISO認證工廠</b> · <b>RoHS / 無鹵製程</b><br>海外技術據點:中國 · 印度 · 日本 · 英國
         </div>
-      </div>
-      <div class="stack-panel stack-panel-image">
-        <span class="c2"></span><span class="c3"></span>
-        <img src="assets/rigid-multilayer-pcb.png?v=1" alt="Rigid multilayer printed circuit board">
       </div>
     </div>
   </section>
@@ -441,7 +435,7 @@
         <div class="eyebrow" data-en="About Us">關於昱泰</div>
         <h2 data-en="45 Years of PCB Manufacturing Expertise">45年PCB製造專業的累積</h2>
       </div>
-      <p class="about-lead" data-en="Founded in Kaohsiung in 1980, Epotek has long been a trusted PCB source for leading companies in consumer electronics, computer &amp; peripherals, telecommunications, automotive electronics, and medical equipment &mdash; supplying Rigid, Flex, Rigid-Flex, and Metal Core PCBs, along with layout and assembly services, for a true one-stop solution from prototype to volume production. With manufacturing capacity in both Taiwan and China, and overseas offices in China, India, Japan, and the UK, Epotek delivers responsive technical support wherever our customers are.">昱泰電子自1980年於高雄成立,長期是消費性電子、電腦與週邊設備、通訊、車用電子及醫療器材等領域指標廠商信賴的PCB供應商 — 穩定供應剛性板、軟性板、軟硬結合板與金屬基板,並整合線路佈局與組裝服務,提供從原型打樣到量產的一站式解決方案。昱泰同時具備台灣與中國雙產地供貨能力,並於中國、印度、日本、英國設有海外據點,就近提供技術支援與在地服務。</p>
+      <p class="about-lead" data-en="Founded in Kaohsiung in 1980, Epotek has long been a trusted PCB source for leading companies in consumer electronics, computer &amp; peripherals, telecommunications, automotive electronics, and medical equipment &mdash; supplying Rigid, Flex, Rigid-Flex, and Metal Core PCBs, along with layout and assembly services, for a true one-stop solution from prototype to volume production. With manufacturing capacity in both Taiwan and China, and overseas offices in China, India, Japan, and the UK, Epotek delivers responsive technical support wherever our customers are.">昱泰電子自1980年於高雄成立,長期是消費性電子、電腦與週邊設備、通訊、車用電子及醫療器材等領域指標廠商信賴的PCB供應商 — 穩定供應硬板、軟性板、軟硬結合板與金屬基板,並整合線路佈局與組裝服務,提供從原型打樣到量產的一站式解決方案。昱泰同時具備台灣與中國雙產地供貨能力,並於中國、印度、日本、英國設有海外據點,就近提供技術支援與在地服務。</p>
       <div class="epotek-acronym">
         <div class="acr-item"><span class="acr-letter">E</span><span class="acr-word" data-en="Excellent">卓越</span></div>
         <div class="acr-item"><span class="acr-letter">P</span><span class="acr-word" data-en="Profession">專業</span></div>
@@ -464,7 +458,7 @@
         <a class="product-card" href="products/rigid-pcb.html">
           <span class="card-corner"></span>
           <span class="card-tag">2–20L</span>
-          <h3 data-en="Rigid PCB">剛性板</h3><span class="en">RIGID PCB</span>
+          <h3 data-en="Rigid PCB">硬板</h3><span class="en">RIGID PCB</span>
           <p data-en="2&ndash;20 layer manufacturing capability, including 8L / 12L HDI fine-line process for complex board requirements.">2 至 20 層製造能力,含 8 / 12 層 HDI 細密線路,滿足多樣化複雜板材需求。</p>
           <span class="card-more" data-en="View Details &rarr;">查看詳情 →</span>
         </a>
