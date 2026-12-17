@@ -51,7 +51,7 @@ a{color:inherit;}
 .eyebrow{
   display:flex; align-items:center; gap:10px;
   font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace;
-  font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase;
+  font-size:14px; letter-spacing:0.14em; text-transform:uppercase;
   color:var(--copper); font-weight:500; margin-bottom:14px;
 }
 .eyebrow::before{
