@@ -23,14 +23,18 @@
 
   function setupNavigation(nav, navIndex){
     var menu = nav.querySelector('.mobile-menu');
-    var links = nav.querySelector('.nav-links');
-    if(!menu || !links) return;
+    var drawer = nav.querySelector('.nav-drawer') || nav.querySelector('.nav-links');
+    if(!menu || !drawer) return;
 
-    var navId = links.id || ('primary-nav-' + navIndex);
-    links.id = navId;
-    links.setAttribute('aria-label', 'Primary navigation');
+    var navId = drawer.id || ('primary-nav-' + navIndex);
+    drawer.id = navId;
+    if(!drawer.hasAttribute('aria-label')){
+      drawer.setAttribute('aria-label', 'Primary navigation');
+    }
     menu.setAttribute('aria-controls', navId);
     menu.setAttribute('aria-expanded', 'false');
+    drawer.setAttribute('aria-hidden', 'true');
+    if('inert' in drawer) drawer.inert = true;
 
     function updateMenuLabel(expanded){
       var isEnglish = document.documentElement.lang === 'en';
@@ -41,39 +45,88 @@
     }
 
     function closeMenu(returnFocus){
-      links.classList.remove('is-open');
+      openedByHover = false;
+      cancelHoverClose();
+      drawer.classList.remove('is-open');
       menu.setAttribute('aria-expanded', 'false');
+      drawer.setAttribute('aria-hidden', 'true');
+      if('inert' in drawer) drawer.inert = true;
       updateMenuLabel(false);
       if(returnFocus) menu.focus();
     }
 
     function openMenu(){
-      links.classList.add('is-open');
+      drawer.classList.add('is-open');
       menu.setAttribute('aria-expanded', 'true');
+      drawer.setAttribute('aria-hidden', 'false');
+      if('inert' in drawer) drawer.inert = false;
       updateMenuLabel(true);
     }
 
-    menu.addEventListener('click', function(){
-      if(menu.getAttribute('aria-expanded') === 'true') closeMenu(false);
-      else openMenu();
+    var hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
+    var openedByHover = false;
+    var hoverOpenedAt = 0;
+    var hoverCloseTimer = null;
+
+    function cancelHoverClose(){
+      if(hoverCloseTimer){
+        clearTimeout(hoverCloseTimer);
+        hoverCloseTimer = null;
+      }
+    }
+
+    menu.addEventListener('mouseenter', function(){
+      if(!hoverQuery.matches) return;
+      cancelHoverClose();
+      if(menu.getAttribute('aria-expanded') !== 'true'){
+        openMenu();
+        openedByHover = true;
+        hoverOpenedAt = Date.now();
+      }
     });
 
-    links.addEventListener('click', function(event){
+    drawer.addEventListener('mouseenter', cancelHoverClose);
+
+    // The drawer is a child of .nav, so leaving .nav means the pointer left both the button and the drawer.
+    nav.addEventListener('mouseleave', function(){
+      if(!hoverQuery.matches || !openedByHover) return;
+      cancelHoverClose();
+      hoverCloseTimer = setTimeout(function(){
+        hoverCloseTimer = null;
+        if(openedByHover) closeMenu(false);
+      }, 220);
+    });
+
+    nav.addEventListener('mouseenter', cancelHoverClose);
+
+    menu.addEventListener('click', function(){
+      if(menu.getAttribute('aria-expanded') === 'true'){
+        // A click right after hover-open would otherwise immediately close the drawer.
+        if(openedByHover && Date.now() - hoverOpenedAt < 600){
+          openedByHover = false;
+          return;
+        }
+        closeMenu(false);
+      } else {
+        openMenu();
+        openedByHover = false;
+      }
+    });
+
+    drawer.addEventListener('click', function(event){
       if(event.target.closest('a')) closeMenu(false);
     });
 
     document.addEventListener('click', function(event){
-      if(!nav.contains(event.target)) closeMenu(false);
+      if(menu.getAttribute('aria-expanded') === 'true' && !nav.contains(event.target)){
+        closeMenu(false);
+      }
     });
 
     document.addEventListener('keydown', function(event){
       if(event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true'){
         closeMenu(true);
       }
-    });
-
-    window.addEventListener('resize', function(){
-      if(window.innerWidth > 1180) closeMenu(false);
     });
 
     nav.querySelectorAll('.lang-btn').forEach(function(button){
