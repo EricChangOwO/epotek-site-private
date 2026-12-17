@@ -3,6 +3,16 @@
   --nav-height:73px;
 }
 
+/* Footer link styling — applies on every page (home + all product detail pages). */
+.contact-info a{
+  color:inherit; text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,0.22);
+  transition:border-color 0.2s ease, color 0.2s ease;
+}
+.contact-info a:hover, .contact-info a:focus-visible{
+  color:#fff; border-bottom-color:rgba(255,255,255,0.75); outline:none;
+}
+
 :focus-visible{
   outline:3px solid var(--copper-light);
   outline-offset:3px;
@@ -19,7 +29,11 @@
 }
 
 .nav-links{
-  gap:clamp(18px,2.2vw,34px);
+  gap:clamp(14px,1.8vw,26px);
+}
+
+.nav-right{
+  gap:16px;
 }
 
 .nav-links a{
@@ -153,12 +167,19 @@ footer.contact{
   white-space:nowrap !important;
 }
 
-@media (max-width:1060px){
-  .nav-right{ gap:12px !important; }
-  .nav-links{ font-size:14px !important; }
+/* Progressive tightening as the nav gets narrower */
+@media (max-width:1400px){
+  .nav-right .btn-sm{ padding:9px 13px !important; font-size:12.5px !important; }
 }
 
-@media (max-width:1360px){
+@media (max-width:1280px){
+  .nav-right{ gap:12px !important; }
+  .nav-links{ font-size:14px !important; }
+  .lang-btn{ padding:6px 9px !important; font-size:11.5px !important; }
+}
+
+/* English text is ~2× wider than Chinese — hide the phone earlier in EN */
+@media (max-width:1440px){
   html[lang="en"] .nav-tel{ display:none !important; }
 }
 
