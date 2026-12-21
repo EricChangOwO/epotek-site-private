@@ -256,7 +256,10 @@ section.block.alt{ background:var(--surface-alt); }
 
 /* ---------- Generic feature / spec grid ---------- */
 .feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-@media (max-width:900px){ .feature-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:900px){
+  .feature-grid{grid-template-columns:repeat(2,1fr);}
+  .feature-grid > .feature-card:last-child:nth-child(odd){ grid-column:1 / -1; }
+}
 @media (max-width:560px){ .feature-grid{grid-template-columns:1fr;} }
 .feature-card{ background:var(--surface); padding:26px 24px; position:relative; }
 .feature-card .card-corner{
