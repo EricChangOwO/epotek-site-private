@@ -266,6 +266,13 @@
   /* ---------- News ---------- */
   .news-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
   @media (max-width:860px){ .news-grid{grid-template-columns:1fr;} }
+  .why-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width:900px){ .why-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .why-grid{grid-template-columns:1fr;} }
+  .why-card{ background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--copper); padding:28px 24px; }
+  .why-num{ display:block; font-size:12px; letter-spacing:0.08em; color:var(--copper); margin-bottom:14px; }
+  .why-card h3{ font-size:18px; margin-bottom:10px; }
+  .why-card p{ font-size:14px; color:var(--muted); }
   .news-card{ background:var(--surface); border:1px solid var(--line); padding:26px; }
   .news-date{ font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:12px; color:var(--copper); margin-bottom:12px; display:block; }
   .news-card h3{ font-size:16px; margin-bottom:10px; line-height:1.4; }
@@ -345,7 +352,7 @@
         <p class="lead" data-en="For 45 years, Epotek has manufactured Rigid, Flex, Rigid-Flex, and Metal Core PCBs in Kaohsiung — with layout and assembly services to take you from prototype to volume production.">昱泰電子深耕高雄45年,提供硬板、軟板、軟硬結合板與金屬基板,並整合線路佈局與組裝服務,協助客戶從原型打樣到量產穩定交貨。</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-en="Request a Quote">取得報價</a>
-          <a class="btn btn-outline" href="products/index.html" data-en="Download Capability Sheet">下載產品能力表</a>
+          <a class="btn btn-outline" href="products/index.html#capability-sheet" data-en="View Capability Sheet">查看產品能力表</a>
         </div>
         <div class="trust-line" data-en="<b>ISO Certified Factory</b> &middot; <b>RoHS / Halogen-Free Process</b><br>Overseas offices: China &middot; India &middot; Japan &middot; UK">
           <b>ISO認證工廠</b> · <b>RoHS / 無鹵製程</b><br>海外技術據點:中國 · 印度 · 日本 · 英國
@@ -383,8 +390,40 @@
     </div>
   </section>
 
+  <!-- WHY EPOTEK -->
+  <section class="block" id="why">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="eyebrow" data-en="Why Epotek">為何選擇昱泰</div>
+        <h2 data-en="One Partner from Layout to Assembly">從佈局到組裝,一個窗口全程負責</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-num mono">01</span>
+          <h3 data-en="One-Stop Service">一站式服務</h3>
+          <p data-en="Layout, fabrication, and assembly under one roof &mdash; from prototype to volume production, with fewer hand-offs and less schedule risk.">線路佈局、板材製造到組裝代工整合於同一窗口,從原型打樣到量產,減少多頭溝通與交期風險。</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num mono">02</span>
+          <h3 data-en="2&ndash;50 Layer Track Record">2 至 50 層製程實績</h3>
+          <p data-en="Proven builds from double-sided boards and 8L / 12L HDI to 50-layer High Layer Count probe-card boards.">從雙面板、8 / 12 層 HDI 到 50 層探針卡高多層板,皆有量產實績。</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num mono">03</span>
+          <h3 data-en="Taiwan &amp; China Production">台灣・中國雙產地</h3>
+          <p data-en="Dual-site manufacturing for supply flexibility, with technical offices in China, India, Japan, and the UK for local support.">雙產地供貨彈性,並於中國、印度、日本、英國設有技術據點,就近提供支援。</p>
+        </div>
+        <div class="why-card">
+          <span class="why-num mono">04</span>
+          <h3 data-en="Certified Quality, Greener Process">品質認證・環保製程</h3>
+          <p data-en="ISO-certified quality management, with RoHS halogen-free processes fully adopted since 2003.">通過 ISO 品質管理系統認證,自 2003 年起全面導入 RoHS 無鹵製程。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUALITY -->
-  <section class="block" id="quality">
+  <section class="block alt" id="quality">
     <div class="wrap quality-grid">
       <div>
         <div class="eyebrow" data-en="Quality &amp; Sustainability">品質與永續</div>
@@ -400,7 +439,7 @@
   </section>
 
   <!-- NEWS -->
-  <section class="block alt" id="news">
+  <section class="block" id="news">
     <div class="wrap">
       <div class="block-head">
         <div class="eyebrow" data-en="News">最新消息</div>
@@ -441,10 +480,50 @@
           <p class="mono">sales@epotek.com.tw</p>
         </div>
         <form class="form-mock" onsubmit="return false;">
-          <input type="text" placeholder="姓名" data-en-placeholder="Name">
-          <input type="text" placeholder="公司名稱" data-en-placeholder="Company Name">
-          <input type="email" placeholder="Email" data-en-placeholder="Email">
-          <textarea placeholder="需求說明(如:板材類型、層數、需求數量)" data-en-placeholder="Requirements (e.g. board type, layer count, quantity)"></textarea>
+          <input type="text" name="name" placeholder="姓名" data-en-placeholder="Name">
+          <input type="text" name="company" placeholder="公司名稱" data-en-placeholder="Company Name">
+          <input type="email" name="email" placeholder="Email" data-en-placeholder="Email">
+          <div class="form-row">
+            <select name="boardType" aria-label="產品類型 Product type">
+              <option value="" data-en="Product type">產品類型</option>
+              <option value="rigid" data-en="Rigid PCB">硬板</option>
+              <option value="flex" data-en="Flex PCB">軟板</option>
+              <option value="rigid-flex" data-en="Rigid-Flex PCB">軟硬結合板</option>
+              <option value="metal-core" data-en="Metal Core PCB">金屬基板</option>
+              <option value="layout" data-en="PCB Layout">線路佈局設計</option>
+              <option value="assembly" data-en="PCB Assembly">組裝代工</option>
+              <option value="other" data-en="Other / Not sure">其他 / 不確定</option>
+            </select>
+            <select name="layers" aria-label="層數 Layer count">
+              <option value="" data-en="Layer count">層數</option>
+              <option value="1L">1L</option>
+              <option value="2L">2L</option>
+              <option value="4L">4L</option>
+              <option value="6L">6L</option>
+              <option value="8L">8L</option>
+              <option value="10-20L">10–20L</option>
+              <option value="20L+" data-en="Over 20L">20L 以上</option>
+              <option value="unsure" data-en="Not sure">不確定</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="text" name="quantity" placeholder="數量(如:樣品 5 pcs)" data-en-placeholder="Quantity (e.g. 5 prototypes)">
+            <select name="finish" aria-label="表面處理 Surface finish">
+              <option value="" data-en="Surface finish">表面處理</option>
+              <option value="enig" data-en="ENIG / Immersion gold">ENIG 化金</option>
+              <option value="immersion-silver" data-en="Immersion silver">化銀</option>
+              <option value="osp" data-en="OSP (Entek)">OSP (Entek)</option>
+              <option value="hasl-lf" data-en="Lead-free HASL">無鉛噴錫</option>
+              <option value="other" data-en="Other / Not sure">其他 / 不確定</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="需求說明(如:板厚、銅厚、交期或其他規格)" data-en-placeholder="Details (e.g. thickness, copper weight, lead time, other specs)"></textarea>
+          <label class="file-field">
+            <input type="file" name="attachments" multiple accept=".zip,.rar,.7z,.tgz,.pdf,.gbr,.ger,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gml,.gm1,.drl,.xln,.nc">
+            <span class="file-btn" data-en="Attach files">附加檔案</span>
+            <span class="file-hint" data-en="Gerber (zipped preferred) or PDF &middot; up to 3 files, 4MB total">Gerber（建議壓縮為 .zip）或 PDF・最多 3 個檔案，合計 4MB</span>
+          </label>
+          <ul class="file-list"></ul>
           <button type="submit" class="btn btn-primary" data-en="Submit Inquiry">送出詢價</button>
         </form>
       </div>

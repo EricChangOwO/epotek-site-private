@@ -263,10 +263,50 @@
           <p class="mono">sales@epotek.com.tw</p>
         </div>
         <form class="form-mock" onsubmit="return false;">
-          <input type="text" placeholder="姓名" data-en-placeholder="Name">
-          <input type="text" placeholder="公司名稱" data-en-placeholder="Company Name">
-          <input type="email" placeholder="Email" data-en-placeholder="Email">
-          <textarea placeholder="需求說明(如:板材類型、層數、需求數量)" data-en-placeholder="Requirements (e.g. board type, layer count, quantity)"></textarea>
+          <input type="text" name="name" placeholder="姓名" data-en-placeholder="Name">
+          <input type="text" name="company" placeholder="公司名稱" data-en-placeholder="Company Name">
+          <input type="email" name="email" placeholder="Email" data-en-placeholder="Email">
+          <div class="form-row">
+            <select name="boardType" aria-label="產品類型 Product type">
+              <option value="" data-en="Product type">產品類型</option>
+              <option value="rigid" data-en="Rigid PCB">硬板</option>
+              <option value="flex" data-en="Flex PCB">軟板</option>
+              <option value="rigid-flex" data-en="Rigid-Flex PCB">軟硬結合板</option>
+              <option value="metal-core" data-en="Metal Core PCB">金屬基板</option>
+              <option value="layout" data-en="PCB Layout">線路佈局設計</option>
+              <option value="assembly" data-en="PCB Assembly">組裝代工</option>
+              <option value="other" data-en="Other / Not sure">其他 / 不確定</option>
+            </select>
+            <select name="layers" aria-label="層數 Layer count">
+              <option value="" data-en="Layer count">層數</option>
+              <option value="1L">1L</option>
+              <option value="2L">2L</option>
+              <option value="4L">4L</option>
+              <option value="6L">6L</option>
+              <option value="8L">8L</option>
+              <option value="10-20L">10–20L</option>
+              <option value="20L+" data-en="Over 20L">20L 以上</option>
+              <option value="unsure" data-en="Not sure">不確定</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="text" name="quantity" placeholder="數量(如:樣品 5 pcs)" data-en-placeholder="Quantity (e.g. 5 prototypes)">
+            <select name="finish" aria-label="表面處理 Surface finish">
+              <option value="" data-en="Surface finish">表面處理</option>
+              <option value="enig" data-en="ENIG / Immersion gold">ENIG 化金</option>
+              <option value="immersion-silver" data-en="Immersion silver">化銀</option>
+              <option value="osp" data-en="OSP (Entek)">OSP (Entek)</option>
+              <option value="hasl-lf" data-en="Lead-free HASL">無鉛噴錫</option>
+              <option value="other" data-en="Other / Not sure">其他 / 不確定</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="需求說明(如:板厚、銅厚、交期或其他規格)" data-en-placeholder="Details (e.g. thickness, copper weight, lead time, other specs)"></textarea>
+          <label class="file-field">
+            <input type="file" name="attachments" multiple accept=".zip,.rar,.7z,.tgz,.pdf,.gbr,.ger,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gml,.gm1,.drl,.xln,.nc">
+            <span class="file-btn" data-en="Attach files">附加檔案</span>
+            <span class="file-hint" data-en="Gerber (zipped preferred) or PDF &middot; up to 3 files, 4MB total">Gerber（建議壓縮為 .zip）或 PDF・最多 3 個檔案，合計 4MB</span>
+          </label>
+          <ul class="file-list"></ul>
           <button type="submit" class="btn btn-primary" data-en="Submit Inquiry">送出詢價</button>
         </form>
       </div>

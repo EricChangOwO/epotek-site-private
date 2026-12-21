@@ -60,7 +60,7 @@
           <p class="lead" data-en="Epotek manufactures Rigid, Flex, Rigid-Flex, and Metal Core PCBs from 2 to 50 layers, with layout and assembly services &mdash; one partner from prototype to volume production.">昱泰電子提供 2 至 50 層硬板、軟板、軟硬結合板與金屬基板製造,並整合線路佈局與組裝服務,從原型打樣到量產一次到位。</p>
           <div class="cta-row" style="display:flex;gap:14px;flex-wrap:wrap;">
             <a class="btn btn-primary" href="../index.html#contact" data-en="Request a Quote">取得報價</a>
-            <a class="btn btn-outline" href="#capability" data-en="Process Capability">製程能力</a>
+            <a class="btn btn-outline" href="#capability-sheet" data-en="Capability Sheet">產品能力表</a>
           </div>
         </div>
       </div>
@@ -148,8 +148,40 @@
     </div>
   </section>
 
+  <!-- CAPABILITY SHEET -->
+  <section class="block" id="capability-sheet">
+    <div class="wrap">
+      <div class="block-head">
+        <div class="eyebrow" data-en="Capability Sheet">產品能力表</div>
+        <h2 data-en="Manufacturing Capability at a Glance">製程能力總覽</h2>
+        <p data-en="Compiled from Epotek's production samples across rigid, HDI, flex, rigid-flex, and metal core builds.">依昱泰硬板、HDI、軟板、軟硬結合板與金屬基板之量產樣品規格整理。</p>
+      </div>
+      <div class="capability-sheet">
+        <div class="spec-table">
+          <div class="spec-row"><span class="spec-label" data-en="Layer count">層數</span><span class="spec-value">2–50L</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Laminates">板材</span><span class="spec-value">FR4 (Tg140 / Tg170 / Tg175), NPG170-TL, Isola FR408, ISOLA IS620</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Special materials">特殊基材</span><span class="spec-value">Polyimide (Flex), FR4 + Kapton (Rigid-Flex), Aluminum (MCPCB)</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Board thickness">板厚</span><span class="spec-value">0.2 – 2.3mm</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Copper thickness">銅厚</span><span class="spec-value">35 – 70µm (1 – 2oz)</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Max. board size">最大成品尺寸</span><span class="spec-value"><span class="tbc" data-en="To be confirmed">待確認</span></span></div>
+          <div class="spec-row"><span class="spec-label" data-en="MOQ / lead time">最小訂購量 / 交期</span><span class="spec-value"><span class="tbc" data-en="To be confirmed">待確認</span></span></div>
+        </div>
+        <div class="spec-table">
+          <div class="spec-row"><span class="spec-label" data-en="Min. trace/space">最小線寬/線距</span><span class="spec-value">0.076/0.076mm (3/3 mil)</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Min. hole size">最小孔徑</span><span class="spec-value">0.127mm (HDI)</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="HDI build-up">HDI 疊構</span><span class="spec-value">2+4+2 (8L), 2+8+2 (12L)</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Surface finish">表面處理</span><span class="spec-value">ENIG, Immersion silver, OSP (Entek), Ni/Au, Lead-free HASL</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Solder mask">防焊顏色</span><span class="spec-value">Green / Red / Black / White</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="IPC class">IPC 等級</span><span class="spec-value">IPC Class 2 / Class 3</span></div>
+          <div class="spec-row"><span class="spec-label" data-en="Impedance tolerance">阻抗控制公差</span><span class="spec-value"><span class="tbc" data-en="To be confirmed">待確認</span></span></div>
+        </div>
+      </div>
+      <p class="note-box" data-en="&#8251; Values reflect Epotek's documented production samples, not upper limits. Items marked &ldquo;To be confirmed&rdquo; will be updated once verified by Epotek engineering &mdash; contact sales for project-specific capability.">※ 以上數值依昱泰已量產之樣品規格整理,並非製程上限;標示「待確認」之項目將於昱泰工程團隊確認後更新,實際能力請洽業務。</p>
+    </div>
+  </section>
+
   <!-- INDUSTRIES -->
-  <section class="block" id="industries">
+  <section class="block alt" id="industries">
     <div class="wrap">
       <div class="block-head">
         <div class="eyebrow" data-en="Industries Served">應用產業</div>
@@ -180,10 +212,50 @@
           <p class="mono">sales@epotek.com.tw</p>
         </div>
         <form class="form-mock" onsubmit="return false;">
-          <input type="text" placeholder="姓名" data-en-placeholder="Name">
-          <input type="text" placeholder="公司名稱" data-en-placeholder="Company Name">
-          <input type="email" placeholder="Email" data-en-placeholder="Email">
-          <textarea placeholder="需求說明(如:板材類型、層數、需求數量)" data-en-placeholder="Requirements (e.g. board type, layer count, quantity)"></textarea>
+          <input type="text" name="name" placeholder="姓名" data-en-placeholder="Name">
+          <input type="text" name="company" placeholder="公司名稱" data-en-placeholder="Company Name">
+          <input type="email" name="email" placeholder="Email" data-en-placeholder="Email">
+          <div class="form-row">
+            <select name="boardType" aria-label="產品類型 Product type">
+              <option value="" data-en="Product type">產品類型</option>
+              <option value="rigid" data-en="Rigid PCB">硬板</option>
+              <option value="flex" data-en="Flex PCB">軟板</option>
+              <option value="rigid-flex" data-en="Rigid-Flex PCB">軟硬結合板</option>
+              <option value="metal-core" data-en="Metal Core PCB">金屬基板</option>
+              <option value="layout" data-en="PCB Layout">線路佈局設計</option>
+              <option value="assembly" data-en="PCB Assembly">組裝代工</option>
+              <option value="other" data-en="Other / Not sure">其他 / 不確定</option>
+            </select>
+            <select name="layers" aria-label="層數 Layer count">
+              <option value="" data-en="Layer count">層數</option>
+              <option value="1L">1L</option>
+              <option value="2L">2L</option>
+              <option value="4L">4L</option>
+              <option value="6L">6L</option>
+              <option value="8L">8L</option>
+              <option value="10-20L">10–20L</option>
+              <option value="20L+" data-en="Over 20L">20L 以上</option>
+              <option value="unsure" data-en="Not sure">不確定</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input type="text" name="quantity" placeholder="數量(如:樣品 5 pcs)" data-en-placeholder="Quantity (e.g. 5 prototypes)">
+            <select name="finish" aria-label="表面處理 Surface finish">
+              <option value="" data-en="Surface finish">表面處理</option>
+              <option value="enig" data-en="ENIG / Immersion gold">ENIG 化金</option>
+              <option value="immersion-silver" data-en="Immersion silver">化銀</option>
+              <option value="osp" data-en="OSP (Entek)">OSP (Entek)</option>
+              <option value="hasl-lf" data-en="Lead-free HASL">無鉛噴錫</option>
+              <option value="other" data-en="Other / Not sure">其他 / 不確定</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="需求說明(如:板厚、銅厚、交期或其他規格)" data-en-placeholder="Details (e.g. thickness, copper weight, lead time, other specs)"></textarea>
+          <label class="file-field">
+            <input type="file" name="attachments" multiple accept=".zip,.rar,.7z,.tgz,.pdf,.gbr,.ger,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gtp,.gbp,.gko,.gml,.gm1,.drl,.xln,.nc">
+            <span class="file-btn" data-en="Attach files">附加檔案</span>
+            <span class="file-hint" data-en="Gerber (zipped preferred) or PDF &middot; up to 3 files, 4MB total">Gerber（建議壓縮為 .zip）或 PDF・最多 3 個檔案，合計 4MB</span>
+          </label>
+          <ul class="file-list"></ul>
           <button type="submit" class="btn btn-primary" data-en="Submit Inquiry">送出詢價</button>
         </form>
       </div>

@@ -33,8 +33,18 @@
     }
     menu.setAttribute('aria-controls', navId);
     menu.setAttribute('aria-expanded', 'false');
-    drawer.setAttribute('aria-hidden', 'true');
-    if('inert' in drawer) drawer.inert = true;
+
+    // At desktop widths the drawer is shown as a permanent menu bar.
+    var desktopQuery = window.matchMedia('(min-width: 901px)');
+
+    function setDrawerHidden(hidden){
+      var isHidden = hidden && !desktopQuery.matches;
+      if(isHidden) drawer.setAttribute('aria-hidden', 'true');
+      else drawer.removeAttribute('aria-hidden');
+      if('inert' in drawer) drawer.inert = isHidden;
+    }
+
+    setDrawerHidden(true);
 
     function updateMenuLabel(expanded){
       var isEnglish = document.documentElement.lang === 'en';
@@ -45,12 +55,9 @@
     }
 
     function closeMenu(returnFocus){
-      openedByHover = false;
-      cancelHoverClose();
       drawer.classList.remove('is-open');
       menu.setAttribute('aria-expanded', 'false');
-      drawer.setAttribute('aria-hidden', 'true');
-      if('inert' in drawer) drawer.inert = true;
+      setDrawerHidden(true);
       updateMenuLabel(false);
       if(returnFocus) menu.focus();
     }
@@ -58,59 +65,19 @@
     function openMenu(){
       drawer.classList.add('is-open');
       menu.setAttribute('aria-expanded', 'true');
-      drawer.setAttribute('aria-hidden', 'false');
-      if('inert' in drawer) drawer.inert = false;
+      setDrawerHidden(false);
       updateMenuLabel(true);
     }
 
-    var hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 901px)');
-    var openedByHover = false;
-    var hoverOpenedAt = 0;
-    var hoverCloseTimer = null;
-
-    function cancelHoverClose(){
-      if(hoverCloseTimer){
-        clearTimeout(hoverCloseTimer);
-        hoverCloseTimer = null;
-      }
+    function onBreakpointChange(){
+      closeMenu(false);
     }
-
-    menu.addEventListener('mouseenter', function(){
-      if(!hoverQuery.matches) return;
-      cancelHoverClose();
-      if(menu.getAttribute('aria-expanded') !== 'true'){
-        openMenu();
-        openedByHover = true;
-        hoverOpenedAt = Date.now();
-      }
-    });
-
-    drawer.addEventListener('mouseenter', cancelHoverClose);
-
-    // The drawer is a child of .nav, so leaving .nav means the pointer left both the button and the drawer.
-    nav.addEventListener('mouseleave', function(){
-      if(!hoverQuery.matches || !openedByHover) return;
-      cancelHoverClose();
-      hoverCloseTimer = setTimeout(function(){
-        hoverCloseTimer = null;
-        if(openedByHover) closeMenu(false);
-      }, 220);
-    });
-
-    nav.addEventListener('mouseenter', cancelHoverClose);
+    if(desktopQuery.addEventListener) desktopQuery.addEventListener('change', onBreakpointChange);
+    else desktopQuery.addListener(onBreakpointChange);
 
     menu.addEventListener('click', function(){
-      if(menu.getAttribute('aria-expanded') === 'true'){
-        // A click right after hover-open would otherwise immediately close the drawer.
-        if(openedByHover && Date.now() - hoverOpenedAt < 600){
-          openedByHover = false;
-          return;
-        }
-        closeMenu(false);
-      } else {
-        openMenu();
-        openedByHover = false;
-      }
+      if(menu.getAttribute('aria-expanded') === 'true') closeMenu(false);
+      else openMenu();
     });
 
     drawer.addEventListener('click', function(event){
@@ -139,23 +106,25 @@
   }
 
   function setupContactForm(form){
-    var fields = form.querySelectorAll('input, textarea');
-    var name = fields[0];
-    var company = fields[1];
-    var email = fields[2];
-    var message = fields[3];
+    var name = form.querySelector('[name="name"]');
+    var company = form.querySelector('[name="company"]');
+    var email = form.querySelector('[name="email"]');
+    var message = form.querySelector('[name="message"]');
+    var boardType = form.querySelector('[name="boardType"]');
+    var layers = form.querySelector('[name="layers"]');
+    var quantity = form.querySelector('[name="quantity"]');
+    var finish = form.querySelector('[name="finish"]');
+    var fileInput = form.querySelector('[name="attachments"]');
+    var fileField = form.querySelector('.file-field');
+    var fileList = form.querySelector('.file-list');
     var submit = form.querySelector('[type="submit"]');
     if(!name || !company || !email || !message || !submit) return;
 
-    name.name = 'name';
     name.autocomplete = 'name';
     name.required = true;
-    company.name = 'company';
     company.autocomplete = 'organization';
-    email.name = 'email';
     email.autocomplete = 'email';
     email.required = true;
-    message.name = 'message';
     message.required = true;
     message.minLength = 10;
 
@@ -241,9 +210,110 @@
       }
     }
 
+    var MAX_FILES = 3;
+    var MAX_FILE_BYTES = 4 * 1024 * 1024;
+    var ALLOWED_EXTENSIONS = ['zip','rar','7z','tgz','pdf','gbr','ger','gtl','gbl','gts','gbs','gto','gbo','gtp','gbp','gko','gml','gm1','drl','xln','nc'];
+    var selectedFiles = [];
+    var fileError = '';
+
+    function formatBytes(bytes){
+      return bytes >= 1024 * 1024 ? (bytes / 1024 / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    }
+
+    function validateFiles(files){
+      var isEnglish = document.documentElement.lang === 'en';
+      if(files.length > MAX_FILES){
+        return isEnglish ? 'You can attach up to 3 files.' : '最多可附加 3 個檔案。';
+      }
+      var total = 0;
+      for(var i = 0; i < files.length; i++){
+        var ext = files[i].name.indexOf('.') >= 0 ? files[i].name.split('.').pop().toLowerCase() : '';
+        if(ALLOWED_EXTENSIONS.indexOf(ext) < 0){
+          return isEnglish
+            ? 'Unsupported file type: ' + files[i].name + '. Please upload Gerber files (preferably zipped) or a PDF.'
+            : '不支援的檔案格式：' + files[i].name + '。請上傳 Gerber（建議壓縮為 .zip）或 PDF。';
+        }
+        total += files[i].size;
+      }
+      if(total > MAX_FILE_BYTES){
+        return isEnglish
+          ? 'Attachments must total 4MB or less. Please email larger files to sales@epotek.com.tw.'
+          : '附件合計不可超過 4MB，較大的檔案請直接寄至 sales@epotek.com.tw。';
+      }
+      return '';
+    }
+
+    function renderFiles(){
+      if(!fileList) return;
+      var isEnglish = document.documentElement.lang === 'en';
+      fileList.innerHTML = '';
+      selectedFiles.forEach(function(file, index){
+        var item = document.createElement('li');
+        var label = document.createElement('span');
+        label.textContent = file.name + ' · ' + formatBytes(file.size);
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'file-remove';
+        remove.setAttribute('aria-label', (isEnglish ? 'Remove ' : '移除 ') + file.name);
+        remove.textContent = '×';
+        remove.addEventListener('click', function(){
+          selectedFiles.splice(index, 1);
+          fileError = validateFiles(selectedFiles);
+          renderFiles();
+        });
+        item.appendChild(label);
+        item.appendChild(remove);
+        fileList.appendChild(item);
+      });
+      if(fileError){
+        var error = document.createElement('li');
+        error.className = 'file-error';
+        error.textContent = fileError;
+        fileList.appendChild(error);
+      }
+    }
+
+    function addFiles(files){
+      var merged = selectedFiles.slice();
+      Array.prototype.forEach.call(files, function(file){
+        var duplicate = merged.some(function(existing){ return existing.name === file.name && existing.size === file.size; });
+        if(!duplicate) merged.push(file);
+      });
+      fileError = validateFiles(merged);
+      if(!fileError) selectedFiles = merged;
+      renderFiles();
+    }
+
+    if(fileInput){
+      fileInput.addEventListener('change', function(){
+        addFiles(fileInput.files);
+        fileInput.value = '';
+      });
+    }
+
+    if(fileField){
+      ['dragenter','dragover'].forEach(function(type){
+        fileField.addEventListener(type, function(event){
+          event.preventDefault();
+          fileField.classList.add('is-dragover');
+        });
+      });
+      ['dragleave','drop'].forEach(function(type){
+        fileField.addEventListener(type, function(event){
+          event.preventDefault();
+          fileField.classList.remove('is-dragover');
+        });
+      });
+      fileField.addEventListener('drop', function(event){
+        if(event.dataTransfer && event.dataTransfer.files.length) addFiles(event.dataTransfer.files);
+      });
+    }
+
     document.querySelectorAll('.lang-btn').forEach(function(button){
       button.addEventListener('click', function(){
         updateVerificationNotice(verificationState);
+        if(fileError) fileError = validateFiles(selectedFiles);
+        renderFiles();
       });
     });
 
@@ -251,6 +321,11 @@
     form.addEventListener('submit', async function(event){
       event.preventDefault();
       if(!form.reportValidity()) return;
+      fileError = validateFiles(selectedFiles);
+      if(fileError){
+        renderFiles();
+        return;
+      }
       if(!turnstileToken){
         updateVerificationNotice('ready');
         return;
@@ -265,24 +340,29 @@
       status.textContent = '';
 
       try{
-        var response = await fetch('/api/contact', {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({
-            name:name.value,
-            company:company.value,
-            email:email.value,
-            message:message.value,
-            website:form.querySelector('[name="website"]').value,
-            turnstileToken:turnstileToken,
-            language:isEnglish ? 'en' : 'zh-Hant',
-            source:window.location.href
-          })
-        });
+        var body = new FormData();
+        body.append('name', name.value);
+        body.append('company', company.value);
+        body.append('email', email.value);
+        body.append('message', message.value);
+        body.append('boardType', boardType ? boardType.value : '');
+        body.append('layers', layers ? layers.value : '');
+        body.append('quantity', quantity ? quantity.value : '');
+        body.append('finish', finish ? finish.value : '');
+        body.append('website', form.querySelector('[name="website"]').value);
+        body.append('turnstileToken', turnstileToken);
+        body.append('language', isEnglish ? 'en' : 'zh-Hant');
+        body.append('source', window.location.href);
+        selectedFiles.forEach(function(file){ body.append('attachments', file, file.name); });
+
+        var response = await fetch('/api/contact', { method:'POST', body:body });
         var result = await response.json().catch(function(){ return {}; });
         if(!response.ok) throw new Error(result.error || (isEnglish ? 'Unable to send your inquiry.' : '目前無法送出詢價。'));
 
         form.reset();
+        selectedFiles = [];
+        fileError = '';
+        renderFiles();
         status.className = 'form-status is-success';
         status.textContent = isEnglish ? 'Thank you. Your inquiry has been sent.' : '謝謝，您的詢價已成功送出。';
       }catch(error){
