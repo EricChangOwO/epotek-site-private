@@ -296,6 +296,14 @@ section.block.alt{ background:var(--surface-alt); }
 }
 .product-card:hover .card-more, .product-card:focus-visible .card-more{ opacity:1; transform:translateX(0); }
 
+/* ---------- Capability sheet (products/index.html) ---------- */
+.capability-sheet{ display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+@media (max-width:900px){ .capability-sheet{ grid-template-columns:1fr; gap:16px; } }
+.tbc{
+  display:inline-block; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:12px; letter-spacing:.04em;
+  color:var(--copper); border:1px dashed var(--copper); border-radius:2px; padding:2px 8px;
+}
+
 /* ---------- Process capability (products/index.html) ---------- */
 .cap-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
 @media (max-width:860px){ .cap-grid{grid-template-columns:1fr;} }
@@ -321,6 +329,31 @@ html[lang="en"] .chip{
   flex:1 1 260px; max-width:320px; text-align:center;
   font-size:15.5px; padding:12px 24px;
 }
+
+/* ---------- Application cards (photo + description) ---------- */
+.app-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+@media (max-width:900px){ .app-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:560px){ .app-grid{ grid-template-columns:1fr; } }
+.app-card{
+  background:var(--surface); border:1px solid var(--line); border-radius:2px; overflow:hidden;
+  display:flex; flex-direction:column; position:relative;
+}
+.app-card::before{
+  content:""; position:absolute; top:0; left:0; width:16px; height:16px; z-index:1;
+  border-top:2px solid var(--copper); border-left:2px solid var(--copper);
+}
+.app-media{ background:var(--surface-alt); border-bottom:1px solid var(--line); }
+.app-media img{ display:block; width:100%; height:auto; aspect-ratio:4 / 3; object-fit:cover; }
+.app-body{ padding:22px 22px 24px; }
+.app-num{ font-size:12px; color:var(--copper); display:block; margin-bottom:8px; }
+.app-card h3{ font-size:17px; margin-bottom:8px; }
+.app-card p{ font-size:14.5px; color:var(--muted); margin:0; }
+.app-credits{
+  margin:22px 0 0; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:11px; line-height:1.7;
+  color:var(--muted); opacity:.85;
+}
+.app-credits a{ color:inherit; }
+.app-credits a:hover{ color:var(--copper); }
 
 /* ---------- Process flow (layout / assembly pages) ---------- */
 .flow-row{ display:flex; align-items:stretch; gap:0; flex-wrap:wrap; }
@@ -547,6 +580,13 @@ footer.contact{ background:var(--green-deep); color:#fff; padding:80px 0 32px; }
 .related-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
 @media (max-width:900px){ .related-grid{grid-template-columns:repeat(3,1fr);} }
 @media (max-width:640px){ .related-grid{grid-template-columns:repeat(2,1fr);} }
+@media (min-width:641px) and (max-width:900px){
+  .related-grid > .related-card:last-child:nth-child(3n+1){ grid-column:1 / -1; }
+  .related-grid > .related-card:last-child:nth-child(3n+2){ grid-column:span 2; }
+}
+@media (max-width:640px){
+  .related-grid > .related-card:last-child:nth-child(odd){ grid-column:1 / -1; }
+}
 .related-card{
   background:var(--surface); padding:21px 18px; text-decoration:none; color:inherit; display:block;
   transition:background .15s ease;
