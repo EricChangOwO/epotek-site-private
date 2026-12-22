@@ -8,3 +8,7 @@ node_modules/
 *.tsbuildinfo
 
 .vercel
+
+.wrangler/
+.dev.vars
+.dev.vars.*

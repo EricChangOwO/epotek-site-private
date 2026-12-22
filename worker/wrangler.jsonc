@@ -1,0 +1,8 @@
+{
+  "name": "epotek-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "keep_vars": true
+}
