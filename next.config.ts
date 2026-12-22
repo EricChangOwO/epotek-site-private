@@ -2,7 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   async rewrites() {
-    return [{ source: "/", destination: "/index.html" }];
+    const workerUrl = process.env.CONTACT_WORKER_URL;
+    const contactRewrite = workerUrl
+      ? [{ source: "/api/contact", destination: new URL("/api/contact", workerUrl).toString() }]
+      : [];
+    return {
+      beforeFiles: contactRewrite,
+      afterFiles: [{ source: "/", destination: "/index.html" }],
+      fallback: []
+    };
   },
   async headers() {
     return [

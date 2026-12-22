@@ -79,3 +79,48 @@ Vercel 原生 Git integration 已連接 GitHub repository。推送至 `master` �
 - 服務未設定或寄送失敗時，前台會顯示中英文錯誤，不會回報假成功。
 
 > Serverless instance 的記憶體 rate limit 不是全域一致。若上線後有大量垃圾詢價，建議再接 Vercel WAF、Upstash Redis 或 Turnstile。
+
+## Optional Cloudflare Workers contact backend
+
+The public site remains hosted by Vercel and continues posting to the same
+origin path `/api/contact`. The separate Worker is defined in
+`workers/contact.ts` and `wrangler.jsonc`. Both backends share validation,
+Turnstile checks, attachment handling, and message formatting in
+`lib/contact.ts`.
+
+1. Connect this Git repository to Cloudflare Workers (Worker name
+   `epotek-contact`), or deploy from the repository root with
+   `npx wrangler@4 deploy`. Use a separate branch to validate before
+   enabling the Vercel rewrite.
+2. Configure Cloudflare Email Sending for a sender domain you control; on
+   Workers Free, each configured recipient must be a verified destination.
+   Configure the Worker runtime variables:
+   - `MAIL_FROM`: an email address on the verified sending domain.
+   - `MAIL_FROM_NAME`: optional display name.
+   - `CONTACT_TO`: comma-separated verified recipients.
+   - `TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET` (secret), and
+     `TURNSTILE_ALLOWED_HOSTNAMES`: comma-separated actual frontend hostnames.
+   The Worker has the native `EMAIL` binding (no SMTP password needed).
+   Do not commit actual credentials or destination configuration.
+3. Deploy the Worker, check GET `/api/contact`, and verify a real test inquiry
+   including a small PDF via an authorized test frontend/recipient before
+   changing production. Use a separate test recipient if possible.
+4. Only after verifying delivery, add `CONTACT_WORKER_URL` to Vercel's
+   Production environment (the Worker HTTPS origin), then redeploy Vercel.
+   The before-files rewrite sends `/api/contact` to the Worker without
+   changing the website URL or the browser's form code. Remove the variable
+   and redeploy to restore the original local SMTP/Resend API.
+5. Grant the colleague Editor on the specific Worker instead of sharing a
+   personal account. Manage the Worker environment variables and secrets in
+   its Cloudflare dashboard.
+
+The Worker preserves the existing 3-file/4 MiB total policy, including a
+stream size check for direct requests. Its per-instance throttle is not a
+global abuse limit; Turnstile remains mandatory. No customer attachment is
+stored by the application. Vercel's original mail config is left intact for
+rollback.
+
+Run the mocked Worker contract tests (no email is sent):
+```bash
+pnpm test:worker
+```
