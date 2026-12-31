@@ -383,6 +383,44 @@
     initializeTurnstile();
   }
 
+  function fitProductsHash(){
+    if(location.hash !== '#products') return;
+    var section = document.getElementById('products');
+    var nav = document.querySelector('.nav');
+    var head = section && section.querySelector('.block-head');
+    var grid = section && section.querySelector('.product-grid');
+    if(!section || !nav || !head || !grid) return;
+
+    var navH = nav.getBoundingClientRect().height;
+    var top = head.getBoundingClientRect().top + window.scrollY;
+    var bottom = grid.getBoundingClientRect().bottom + window.scrollY;
+    var blockH = bottom - top;
+    var room = window.innerHeight - navH;
+    var target;
+
+    if(blockH <= room){
+      target = top - navH - (room - blockH) / 2;
+    } else {
+      target = section.getBoundingClientRect().top + window.scrollY - navH - 12;
+    }
+
+    window.scrollTo(0, Math.max(0, target));
+  }
+
+  function scheduleProductsHash(){
+    requestAnimationFrame(function(){
+      requestAnimationFrame(fitProductsHash);
+    });
+  }
+
+  if(document.readyState === 'complete') scheduleProductsHash();
+  else window.addEventListener('load', scheduleProductsHash);
+  window.addEventListener('hashchange', scheduleProductsHash);
+  window.addEventListener('resize', scheduleProductsHash);
+  document.querySelectorAll('.lang-btn').forEach(function(button){
+    button.addEventListener('click', scheduleProductsHash);
+  });
+
   document.querySelectorAll('.nav').forEach(setupNavigation);
   document.querySelectorAll('.form-mock').forEach(setupContactForm);
 })();
