@@ -271,11 +271,12 @@ section.block.alt{ background:var(--surface-alt); }
 .feature-card p{ font-size:15px; color:var(--muted); margin:0; }
 
 /* ---------- Product line grid (products/index.html) ---------- */
+#products .block-head{ margin-bottom:28px; }
 .product-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
 @media (max-width:900px){ .product-grid{grid-template-columns:repeat(2,1fr);} }
 @media (max-width:560px){ .product-grid{grid-template-columns:1fr;} }
 .product-card{
-  background:var(--surface); padding:30px 26px; position:relative; transition:background .15s ease;
+  background:var(--surface); padding:24px 24px; position:relative; transition:background .15s ease;
   display:block; text-decoration:none; color:inherit; cursor:pointer;
 }
 .product-card:hover{ background:#fff; }
