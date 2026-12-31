@@ -220,6 +220,7 @@
   .stat b{
     display:block; font-family:'Space Grotesk', 'Chiron Sung HK', serif; font-size:34px; color:var(--copper-light); margin-bottom:6px;
   }
+  .stat .stat-unit{ font-size:16px; margin-left:4px; }
   .stat span{ font-size:13.5px; color:rgba(255,255,255,0.75); }
 
   /* ---------- Section shell ---------- */
@@ -232,10 +233,11 @@
   /* ---------- About ---------- */
   .about-lead{ font-size:15.5px; color:var(--muted); max-width:76ch; margin-bottom:44px; }
   .epotek-acronym{
-    display:flex; flex-wrap:wrap; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    display:grid; grid-template-columns:repeat(6, minmax(0, 1fr));
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
   }
   .acr-item{
-    flex:1 1 16.66%; text-align:center; padding:16px 10px; border-left:1px solid var(--line);
+    min-width:0; text-align:center; padding:16px 8px; border-left:1px solid var(--line);
   }
   .acr-item:first-child{ border-left:none; }
   .acr-letter{
@@ -245,9 +247,48 @@
     display:block; font-family:'IBM Plex Mono', 'Chiron Sung HK', monospace; font-size:15px; letter-spacing:0.06em;
     text-transform:uppercase; color:var(--copper); margin-top:8px;
   }
-  @media (max-width:640px){
-    .acr-item{ flex-basis:33.33%; border-left:none; border-top:1px solid var(--line); }
+  /* iPhone Duo inner portrait and similar widths cannot hold six English words. */
+  @media (min-width:641px) and (max-width:1020px){
+    .epotek-acronym{ grid-template-columns:repeat(3, minmax(0, 1fr)); }
     .acr-item:nth-child(3n+1){ border-left:none; }
+    .acr-item:nth-child(n+4){ border-top:1px solid var(--line); }
+  }
+  @media (max-width:640px){
+    .epotek-acronym{
+      display:block;
+      border-top:none;
+      border-bottom:none;
+    }
+    .acr-item{
+      display:grid;
+      grid-template-columns:52px 1fr;
+      align-items:center;
+      gap:14px;
+      text-align:left;
+      padding:11px 0;
+      border-left:none;
+      border-bottom:1px solid var(--line);
+    }
+    .acr-item:first-child{
+      border-left:none;
+      border-top:1px solid var(--line);
+    }
+    .acr-letter{
+      display:block;
+      width:auto;
+      height:auto;
+      background:none;
+      color:var(--green-deep);
+      font-size:32px;
+    }
+    .acr-word{
+      margin-top:0;
+      font-size:14px;
+      letter-spacing:0.08em;
+      color:var(--ink);
+      border-left:3px solid var(--copper);
+      padding-left:14px;
+    }
   }
 
   /* ---------- Quality ---------- */
@@ -364,7 +405,7 @@
   <!-- STATS -->
   <div class="stats">
     <div class="wrap stats-grid">
-      <div class="stat"><b data-en='45<span class="mono" style="font-size:16px;">yrs</span>'>45<span class="mono" style="font-size:16px;">年</span></b><span data-en="Founded 1980 &middot; Made in Kaohsiung">1980年成立 · 高雄在地製造</span></div>
+      <div class="stat"><b data-en='45<span class="mono stat-unit">yrs</span>'>45<span class="mono stat-unit">年</span></b><span data-en="Founded 1980 &middot; Made in Kaohsiung">1980年成立 · 高雄在地製造</span></div>
       <div class="stat"><b>ISO</b><span data-en="Certified Factory &middot; Quality Management System">驗證工廠 · 品質管理系統</span></div>
       <div class="stat"><b>4</b><span data-en="Overseas Offices (China / India / Japan / UK)">海外技術據點(中國 / 印度 / 日本 / 英國)</span></div>
       <div class="stat"><b>2003</b><span data-en="RoHS Halogen-Free Process Since">導入 RoHS 無鹵製程</span></div>
