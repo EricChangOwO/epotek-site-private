@@ -70,7 +70,7 @@ a{color:inherit;}
 }
 .nav-inner{
   display:flex; align-items:center; justify-content:space-between;
-  padding:16px 0;
+  padding:16px 32px;
 }
 .logo{
   display:flex; align-items:center; gap:13px; padding-left:10px;

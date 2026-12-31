@@ -543,7 +543,7 @@ footer.contact{
 @media (max-width:900px){
   :root{ --nav-height:65px; }
 
-  .nav-inner{ padding:12px 0 !important; }
+  .nav-inner{ padding:12px 32px !important; }
 
   .nav-drawer-body{
     flex-direction:column;
@@ -613,6 +613,7 @@ footer.contact{
 
 @media (max-width:640px){
   .wrap{ padding-left:18px !important; padding-right:18px !important; }
+  .nav-inner{ padding-left:18px !important; padding-right:18px !important; }
   .nav-inner{ gap:10px; }
   .logo{ font-size:21px !important; gap:10px !important; padding-left:4px !important; }
   .logo-mark{ width:38px !important; height:auto !important; }
