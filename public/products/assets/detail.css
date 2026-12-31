@@ -514,6 +514,11 @@ footer.contact{ background:var(--green-deep); color:#fff; padding:80px 0 32px; }
 .variant-tab:hover{ background:var(--surface); color:var(--ink); }
 .variant-tab.active{ background:var(--green-deep); color:#fff; }
 .variant-tab .usecase-hint{ display:block; font-size:9px; opacity:.8; margin-top:3px; font-weight:400; letter-spacing:.02em; text-transform:uppercase; }
+/* Nine variant tabs wrap with one stretched tab on iPhone Duo landscape. */
+@media (min-width:641px) and (max-width:1100px){
+  .variant-tabs{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  .variant-tab{ white-space:normal; min-width:0; }
+}
 
 .variant-panel{ display:none; }
 .variant-panel.active{ display:block; animation:fadeInUp .2s ease; }
